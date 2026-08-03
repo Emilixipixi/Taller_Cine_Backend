@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Pelicula {
+  id       Int     @id @default(autoincrement())
+  titulo   String  @db.VarChar(255)
+  director String  @db.VarChar(255)
+  mimeType String? @map("mime_type") @db.VarChar(255)
+  foto     Bytes?
+
+  @@map("peliculas")
+}
+
+model Usuario {
+  id       Int    @id @default(autoincrement())
+  username String @unique(map: "ukm2dvbwfge291euvmk6vkkocao") @db.VarChar(255)
+  password String @db.VarChar(255)
+  rol      String @db.VarChar(255)
+
+  @@map("usuarios")
+}
